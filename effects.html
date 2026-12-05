@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reedstreams — Redesigned Name Effects Studio</title>
+<style>
+  :root {
+    --bg-page: #071017;
+    --bg-chat: #0c1820;
+    --bg-card: #10202b;
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --text-primary: #f1f5f9;
+    --text-secondary: #8fa6b5;
+    --brand-cyan: #02f8f8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 18px 60px;
+    background: radial-gradient(circle at top center, #0e2230 0%, var(--bg-page) 60%);
+    color: var(--text-primary);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 22px;
+    padding: 18px 20px;
+    background: var(--bg-chat);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+  }
+
+  .title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover, .btn.active {
+    border-color: var(--brand-cyan);
+    background: rgba(2, 248, 248, 0.12);
+    color: #fff;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 26px 0 12px;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand-cyan);
+  }
+  .section-head span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--bg-chat);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover {
+    border-color: rgba(2, 248, 248, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .eff-meta {
+    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: var(--text-secondary);
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(2, 248, 248, 0.1);
+    color: var(--brand-cyan);
+    border: 1px solid rgba(2, 248, 248, 0.25);
+  }
+  .tag.new {
+    background: rgba(250, 204, 21, 0.12);
+    color: #fde047;
+    border-color: rgba(250, 204, 21, 0.3);
+  }
+
+  /* Real Chat Row Preview */
+  .chat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(5, 11, 16, 0.55);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .chat-row.light-mode {
+    background: #f8fafc;
+    color: #0f172a;
+  }
+  .chat-row.light-mode .msg-text {
+    color: #334155;
+  }
+  .badge-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+  .uname {
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+  .msg-text {
+    color: #cbd5e1;
+    font-weight: 400;
+  }
+
+  .header-preview {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    padding: 4px 2px 0;
+  }
+
+  /* =========================================================
+     SEAMLESS KEYFRAMES (zero-snap mirrored stops)
+     ========================================================= */
+  @keyframes flowSweep {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  @keyframes metallicSheen {
+    0% { background-position: 200% 50%; }
+    100% { background-position: -50% 50%; }
+  }
+  @keyframes starTwinkle {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(253, 224, 71, 0.55)); }
+    50% { filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.95)); }
+  }
+  @keyframes infernoEmber {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.5)); }
+    50% { filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)); }
+  }
+  @keyframes frostGlint {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.45)); }
+    50% { filter: drop-shadow(0 0 9px rgba(186, 230, 253, 0.85)); }
+  }
+  @keyframes neonBreatheCyan {
+    0%, 100% { text-shadow: 0 0 2px #67e8f9, 0 0 8px rgba(2, 248, 248, 0.75); }
+    50% { text-shadow: 0 0 3px #a5f3fc, 0 0 12px rgba(2, 248, 248, 0.95); }
+  }
+  @keyframes neonBreathePink {
+    0%, 100% { text-shadow: 0 0 2px #f9a8d4, 0 0 8px rgba(244, 63, 94, 0.75); }
+    50% { text-shadow: 0 0 3px #fbcfe8, 0 0 12px rgba(236, 72, 153, 0.95); }
+  }
+  @keyframes neonBreatheGreen {
+    0%, 100% { text-shadow: 0 0 2px #bbf7d0, 0 0 8px rgba(74, 222, 128, 0.7); }
+    50% { text-shadow: 0 0 3px #dcfce7, 0 0 12px rgba(57, 255, 20, 0.95); }
+  }
+
+  /* =========================================================
+     14 REDESIGNED KEEPERS (Crisp, No Blurry Text-Shadow Clash)
+     ========================================================= */
+  .effect_gold_royal {
+    background: linear-gradient(110deg, #b8860b 0%, #facc15 22%, #fffbeb 38%, #eab308 55%, #b8860b 75%, #fff7cc 90%, #b8860b 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.38));
+    animation: metallicSheen 4.2s linear infinite;
+  }
+
+  .effect_starlight {
+    background: linear-gradient(90deg, #fffbeb 0%, #fde047 35%, #ffffff 55%, #facc15 80%, #fffbeb 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: flowSweep 4.5s linear infinite, starTwinkle 2.6s ease-in-out infinite;
+  }
+
+  .effect_rainbow {
+    background: linear-gradient(90deg, #fb7185, #fbbf24, #4ade80, #38bdf8, #c084fc, #fb7185);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.25));
+    animation: flowSweep 4.5s linear infinite;
+  }
+
+  .effect_supernova {
+    background: linear-gradient(90deg, #c084fc, #f43f5e, #fbbf24, #f472b6, #c084fc);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.45));
+    animation: flowSweep 3.8s linear infinite;
+  }
+
+  .effect_cosmic {
+    background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6, #a78bfa, #818cf8);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.4));
+    animation: flowSweep 4.2s linear infinite;
+  }
+
+  .effect_amethyst {
+    background: linear-gradient(110deg, #9333ea 0%, #d8b4fe 35%, #fdf4ff 50%, #c084fc 68%, #9333ea 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(192, 132, 252, 0.35));
+    animation: metallicSheen 4s linear infinite;
+  }
+
+  .effect_neon_cyan {
+    color: #e0fefe;
+    animation: neonBreatheCyan 2.4s ease-in-out infinite;
+  }
+
+  .effect_neon_pink {
+    color: #ffe4f1;
+    animation: neonBreathePink 2.4s ease-in-out infinite;
+  }
+
+  .effect_neon_green {
+    color: #e2ffe8;
+    animation: neonBreatheGreen 2.4s ease-in-out infinite;
+  }
+
+  .effect_cyberpunk {
+    background: linear-gradient(90deg, #fef08a 0%, #facc15 55%, #38bdf8 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(1px 1px 0 rgba(2, 248, 248, 0.85)) drop-shadow(0 0 6px rgba(250, 204, 21, 0.3));
+    animation: flowSweep 5s linear infinite;
+  }
+
+  .effect_matrix {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 0.03em;
+    background: linear-gradient(90deg, #22c55e, #bbf7d0, #4ade80, #22c55e);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(34, 197, 94, 0.55));
+    animation: flowSweep 3s linear infinite;
+  }
+
+  .effect_frozen {
+    background: linear-gradient(180deg, #ffffff 0%, #bae6fd 45%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: frostGlint 3s ease-in-out infinite;
+  }
+
+  .effect_aura_water {
+    background: linear-gradient(90deg, #38bdf8, #e0f2fe, #3b82f6, #67e8f9, #38bdf8);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+    animation: flowSweep 4s linear infinite;
+  }
+
+  .effect_inferno {
+    background: linear-gradient(180deg, #fef08a 0%, #fb923c 48%, #ef4444 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: infernoEmber 2.2s ease-in-out infinite;
+  }
+
+  /* =========================================================
+     8 BRAND-NEW CONCEPTS
+     ========================================================= */
+  .effect_reedstreams {
+    background: linear-gradient(110deg, #0ea5e9 0%, #67e8f9 25%, #ffffff 42%, #02f8f8 62%, #0ea5e9 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(2, 248, 248, 0.45));
+    animation: metallicSheen 3.6s linear infinite;
+  }
+
+  .effect_platinum {
+    background: linear-gradient(110deg, #94a3b8 0%, #e2e8f0 28%, #ffffff 45%, #cbd5e1 65%, #64748b 82%, #e2e8f0 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(226, 232, 240, 0.35));
+    animation: metallicSheen 4s linear infinite;
+  }
+
+  .effect_crimson_ruby {
+    background: linear-gradient(110deg, #e11d48 0%, #fb7185 32%, #fff1f2 48%, #f43f5e 66%, #be123c 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.45));
+    animation: metallicSheen 3.8s linear infinite;
+  }
+
+  .effect_emerald_jade {
+    background: linear-gradient(110deg, #059669 0%, #34d399 30%, #ecfdf5 48%, #10b981 68%, #047857 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(16, 185, 129, 0.4));
+    animation: metallicSheen 4s linear infinite;
+  }
+
+  .effect_aurora_silk {
+    background: linear-gradient(90deg, #2dd4bf, #38bdf8, #a78bfa, #34d399, #2dd4bf);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 5px rgba(45, 212, 191, 0.35));
+    animation: flowSweep 4.5s linear infinite;
+  }
+
+  .effect_solar_eclipse {
+    background: linear-gradient(90deg, #fde68a, #f59e0b, #fb7185, #fbbf24, #fde68a);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.45));
+    animation: flowSweep 4s linear infinite;
+  }
+
+  .effect_cotton_candy {
+    background: linear-gradient(90deg, #7dd3fc, #f9a8d4, #fde68a, #f9a8d4, #7dd3fc);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 4px rgba(249, 168, 212, 0.3));
+    animation: flowSweep 5s linear infinite;
+  }
+
+  .effect_midnight_violet {
+    background: linear-gradient(90deg, #e9d5ff, #a855f7, #6366f1, #d8b4fe, #e9d5ff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.45));
+    animation: flowSweep 4.2s linear infinite;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <h1 class="title">Reedstreams Name Effects — Pro Redesign</h1>
+        <p class="subtitle">Crisp at 13px chat scale &bull; Smooth mirrored loops (no snapping) &bull; Clean filter drop-shadow (no muddy text-shadow blur)</p>
+      </div>
+      <div class="controls">
+        <button class="btn active" id="btnDark" onclick="setBg('dark')">Chat Dark (#0c1820)</button>
+        <button class="btn" id="btnLight" onclick="setBg('light')">Light Check</button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Upgraded Keepers (14)</h2>
+      <span>Upgraded versions of your 14 most-selected presets</span>
+    </div>
+    <div class="grid" id="keepersGrid"></div>
+
+    <div class="section-head">
+      <h2>New Signature Concepts (8)</h2>
+      <span>Fresh metallic &amp; fluid designs tailored for Reedstreams</span>
+    </div>
+    <div class="grid" id="newGrid"></div>
+  </div>
+
+<script>
+const KEEPERS = [
+  { id: 'effect_gold_royal', label: 'Royal Gold', note: '24K specular light sweep', sample: 'SultanGold', msg: 'what a goal!!' },
+  { id: 'effect_starlight', label: 'Starlight Twinkle', note: 'Ivory-gold sparkle pulse', sample: 'StarGazer', msg: 'link crisp in 1080p' },
+  { id: 'effect_rainbow', label: 'Rainbow Wave', note: 'Pastel-vivid smooth spectrum', sample: 'PrismKing', msg: 'gg chat lets go' },
+  { id: 'effect_supernova', label: 'Supernova', note: 'Violet-rose-gold nebula flow', sample: 'NovaBurst', msg: 'overtime incoming' },
+  { id: 'effect_cosmic', label: 'Cosmic Shimmer', note: 'Indigo-magenta silk drift', sample: 'Nebula99', msg: 'anyone watching ufc later?' },
+  { id: 'effect_amethyst', label: 'Mystic Amethyst', note: 'Gemstone violet light-sweep', sample: 'Amethyst', msg: 'clean ui update' },
+  { id: 'effect_neon_cyan', label: 'Electric Cyan', note: 'Sharp ice-core cyan bloom', sample: 'CyberReeds', msg: 'stream zero lag' },
+  { id: 'effect_neon_pink', label: 'Neon Pink', note: 'Rose-core neon magenta', sample: 'PinkFlash', msg: 'hype train!!' },
+  { id: 'effect_neon_green', label: 'Neon Lime', note: 'Acid-mint sharp core neon', sample: 'LimeVolt', msg: 'huge play right there' },
+  { id: 'effect_cyberpunk', label: 'Cyberpunk', note: 'Gold-cyan gradient + 1px bevel', sample: 'NightCity', msg: '2-1 comeback easy' },
+  { id: 'effect_matrix', label: 'Matrix Code', note: 'Monospace CRT phosphor sweep', sample: 'Neo_0x1', msg: 'packet flow steady' },
+  { id: 'effect_frozen', label: 'Frozen Ice', note: 'Glacial vertical frost + glint', sample: 'SubZero', msg: 'coldest finish all year' },
+  { id: 'effect_aura_water', label: 'Water Aura', note: 'Azure-aqua liquid wave', sample: 'Oceanic', msg: 'referee blind lol' },
+  { id: 'effect_inferno', label: 'Inferno Flames', note: 'White-hot ember vertical flame', sample: 'BlazeVIP', msg: 'chat going crazy' },
+];
+
+const NEW_CONCEPTS = [
+  { id: 'effect_reedstreams', label: 'Reedstreams Signature', note: 'Brand cyan-white liquid sheen', sample: 'ReedVIP', msg: 'official drip', isNew: true },
+  { id: 'effect_platinum', label: 'Chrome Platinum', note: 'Mirror silver metallic sweep', sample: 'SilverAce', msg: 'clean metal shine', isNew: true },
+  { id: 'effect_crimson_ruby', label: 'Crimson Ruby', note: 'Precious ruby jewel glint', sample: 'RubyKing', msg: 'knockout round 2', isNew: true },
+  { id: 'effect_emerald_jade', label: 'Emerald Jade', note: 'Rich emerald jewel sheen', sample: 'JadeMint', msg: 'banker bet cashed', isNew: true },
+  { id: 'effect_aurora_silk', label: 'Aurora Silk', note: 'Northern lights teal-violet', sample: 'Borealis', msg: 'midnight stream crew', isNew: true },
+  { id: 'effect_solar_eclipse', label: 'Solar Eclipse', note: 'Amber-coral solar corona', sample: 'Solstice', msg: 'halftime stats wild', isNew: true },
+  { id: 'effect_cotton_candy', label: 'Cotton Candy', note: 'Sky-rose-gold smooth pop', sample: 'CloudNine', msg: 'cleanest stream link', isNew: true },
+  { id: 'effect_midnight_violet', label: 'Midnight Violet', note: 'Readable rich dark-purple', sample: 'ObsidianX', msg: 'no muddy black text', isNew: true },
+];
+
+function renderCards(list, targetId) {
+  const el = document.getElementById(targetId);
+  el.innerHTML = list.map(item => `
+    <div class="card">
+      <div class="card-top">
+        <span class="eff-meta">${item.id} &bull; ${item.note}</span>
+        <span class="tag ${item.isNew ? 'new' : ''}">${item.isNew ? 'New' : 'Upgraded'}</span>
+      </div>
+      <div class="header-preview"><span class="${item.id}">${item.label}</span></div>
+      <div class="chat-row">
+        <span class="badge-dot">✨</span>
+        <span class="uname ${item.id}">${item.sample}:</span>
+        <span class="msg-text">${item.msg}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setBg(mode) {
+  document.getElementById('btnDark').classList.toggle('active', mode === 'dark');
+  document.getElementById('btnLight').classList.toggle('active', mode === 'light');
+  document.querySelectorAll('.chat-row').forEach(r => {
+    r.classList.toggle('light-mode', mode === 'light');
+  });
+}
+
+renderCards(KEEPERS, 'keepersGrid');
+renderCards(NEW_CONCEPTS, 'newGrid');
+</script>
+</body>
+</html>

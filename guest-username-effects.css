@@ -1,236 +1,29 @@
-/* ==========================================================================
-   Guest & Winter Chat Username Effects + Red-Safe High-Contrast Palette
-   Zero emojis — pure CSS gradients, frosted rim contrast, and sparkle glints
-   ========================================================================== */
+/* Plain static high-contrast guest username color tokens (20 colors, dark-theme safe) */
+:root {
+  --rs-guest-01: #FFFFFF;
+  --rs-guest-02: #02F8F8;
+  --rs-guest-03: #00E575;
+  --rs-guest-04: #FACC15;
+  --rs-guest-05: #FB923C;
+  --rs-guest-06: #F472B6;
+  --rs-guest-07: #38BDF8;
+  --rs-guest-08: #A3E635;
+  --rs-guest-09: #C4B5FD;
+  --rs-guest-10: #FDE047;
+  --rs-guest-11: #2DD4BF;
+  --rs-guest-12: #FCA5A5;
+  --rs-guest-13: #E879F9;
+  --rs-guest-14: #6EE7B7;
+  --rs-guest-15: #FDBA74;
+  --rs-guest-16: #93C5FD;
+  --rs-guest-17: #BEF264;
+  --rs-guest-18: #F9A8D4;
+  --rs-guest-19: #67E8F9;
+  --rs-guest-20: #FEF08A;
+}
 
-.chatUsernameBase {
+.chatGuestUsername {
   font-weight: 700;
   font-size: 13px;
-  line-height: 1.35;
-  display: inline-block;
-  position: relative;
-  letter-spacing: 0.01em;
-}
-
-/* --------------------------------------------------------------------------
-   Winter / Freezing & Sparkle ("Sprinkle") Effects
-   -------------------------------------------------------------------------- */
-
-@keyframes winterShimmer {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-@keyframes frostPulse {
-  0%, 100% {
-    filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.55));
-  }
-  50% {
-    filter: drop-shadow(0 0 8px rgba(224, 242, 254, 0.9));
-  }
-}
-
-@keyframes sparkleGlintA {
-  0%, 100% { opacity: 0.15; transform: scale(0.55) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.1) rotate(45deg); }
-}
-
-@keyframes sparkleGlintB {
-  0%, 100% { opacity: 0.9; transform: scale(1) rotate(20deg); }
-  50% { opacity: 0.1; transform: scale(0.45) rotate(65deg); }
-}
-
-@keyframes snowSprinkleDrift {
-  0% { background-position: 0px 0px, 12px 6px; }
-  100% { background-position: 28px 18px, -16px 24px; }
-}
-
-/* 1. Winter Frost — Glacier white & sky blue with crisp frost halo */
-.effect_winter_frost {
-  background: linear-gradient(90deg, #ffffff, #bae6fd, #e0f2fe, #7dd3fc, #ffffff);
-  background-size: 240% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 6px rgba(125, 211, 252, 0.55));
-  animation: winterShimmer 4.5s ease infinite;
-}
-
-/* 2. Blizzard Sparkle — Icy silver text with animated 4-point CSS diamond sprinkles */
-.effect_blizzard_sparkle {
-  background: linear-gradient(90deg, #f8fafc, #bae6fd, #ffffff, #a5f3fc, #f8fafc);
-  background-size: 220% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.75));
-  animation: winterShimmer 3.6s linear infinite;
-  padding-right: 12px;
-}
-.effect_blizzard_sparkle::before,
-.effect_blizzard_sparkle::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  background: #ffffff;
-  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
-}
-.effect_blizzard_sparkle::before {
-  width: 7px;
-  height: 7px;
-  top: -2px;
-  right: 2px;
-  box-shadow: 0 0 6px #bae6fd;
-  animation: sparkleGlintA 1.9s ease-in-out infinite;
-}
-.effect_blizzard_sparkle::after {
-  width: 5px;
-  height: 5px;
-  bottom: 0px;
-  right: -2px;
-  background: #e0f2fe;
-  animation: sparkleGlintB 2.4s ease-in-out infinite;
-}
-
-/* 3. Frostbite — Vertical icicle rim (snow cap fading into crystal cyan) */
-.effect_frostbite {
-  background: linear-gradient(180deg, #ffffff 15%, #cffafe 52%, #38bdf8 95%);
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.55));
-}
-
-/* 4. Snow Dusted — Pure snow top over icy lavender-blue, high legibility on Red */
-.effect_snow_dusted {
-  background: linear-gradient(180deg, #ffffff 30%, #e0e7ff 65%, #93c5fd 100%);
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 5px rgba(255, 255, 255, 0.45));
-}
-
-/* 5. Glacier Mint — Winter arctic mint & frozen seafoam shimmer */
-.effect_glacier_mint {
-  background: linear-gradient(90deg, #ecfeff, #99f6e4, #6ee7b7, #ffffff, #ecfeff);
-  background-size: 240% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72));
-  animation: winterShimmer 4s ease infinite;
-}
-
-/* 6. Diamond Glint — Metallic silver frost sweep + crisp twinkling diamond specks */
-.effect_diamond_glint {
-  background: linear-gradient(110deg, #e2e8f0 20%, #ffffff 45%, #7dd3fc 52%, #ffffff 59%, #cbd5e1 85%);
-  background-size: 260% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.78));
-  animation: winterShimmer 2.8s linear infinite;
-  padding-right: 11px;
-}
-.effect_diamond_glint::after {
-  content: '';
-  position: absolute;
-  top: -1px;
-  right: 1px;
-  width: 8px;
-  height: 8px;
-  background: #ffffff;
-  clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
-  animation: sparkleGlintA 1.6s ease-in-out infinite;
-}
-
-/* 7. Polar Aurora — Winter borealis cyan/mint/lavender shimmer */
-.effect_polar_aurora {
-  background: linear-gradient(90deg, #a5f3fc, #6ee7b7, #e0e7ff, #d8b4fe, #a5f3fc);
-  background-size: 260% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.72));
-  animation: winterShimmer 5s ease infinite;
-}
-
-/* 8. Frosted Gold — Champagne & pale winter gold built specifically for Red */
-.effect_frosted_gold {
-  background: linear-gradient(90deg, #fffbeb, #fde047, #ffffff, #fcd34d, #fffbeb);
-  background-size: 240% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 6px rgba(250, 204, 21, 0.45));
-  animation: winterShimmer 3.8s ease infinite;
-}
-
-/* 9. Ice Crystal — Solid crisp white core with layered icy cyan halo */
-.effect_ice_crystal {
-  color: #f8fafc !important;
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.85),
-    0 0 6px #7dd3fc,
-    0 0 12px #38bdf8 !important;
-  animation: frostPulse 2.8s ease-in-out infinite;
-}
-
-/* 10. Snowfall Sprinkle — Animated floating snow flecks clipped inside letters */
-.effect_snow_sprinkle {
-  background-color: #e0f2fe;
-  background-image:
-    radial-gradient(circle, #ffffff 1.2px, transparent 1.4px),
-    radial-gradient(circle, #7dd3fc 1px, transparent 1.3px);
-  background-size: 14px 14px, 18px 18px;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 5px rgba(186, 230, 253, 0.5));
-  animation: snowSprinkleDrift 3.2s linear infinite;
-}
-
-/* 11. Winter Starlight — Crisp snow white with gold & ice diamond sparkle glints */
-.effect_winter_starlight {
-  color: #ffffff !important;
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.85),
-    0 0 5px rgba(254, 240, 138, 0.75),
-    0 0 11px rgba(125, 211, 252, 0.55) !important;
-  padding-right: 12px;
-}
-.effect_winter_starlight::before,
-.effect_winter_starlight::after {
-  content: '';
-  position: absolute;
-  pointer-events: none;
-  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
-}
-.effect_winter_starlight::before {
-  width: 7px;
-  height: 7px;
-  top: -1px;
-  right: 2px;
-  background: #fef08a;
-  animation: sparkleGlintA 2.1s ease-in-out infinite;
-}
-.effect_winter_starlight::after {
-  width: 5px;
-  height: 5px;
-  bottom: 1px;
-  right: -1px;
-  background: #bae6fd;
-  animation: sparkleGlintB 1.7s ease-in-out infinite;
-}
-
-/* 12. Subzero Edge — Electric aqua-white shimmer matching Reedstreams teal accent */
-.effect_subzero_edge {
-  background: linear-gradient(90deg, #02f8f8, #ffffff, #67e8f9, #ffffff, #02f8f8);
-  background-size: 240% auto;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 6px rgba(2, 248, 248, 0.45));
-  animation: winterShimmer 3.2s linear infinite;
+  line-height: 1.4;
 }

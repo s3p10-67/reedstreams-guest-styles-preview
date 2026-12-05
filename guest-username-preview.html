@@ -3,247 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reedstreams Guest Username Styles — Winter &amp; Red-Safe Palette</title>
+  <title>Reedstreams Guest Colors — 20 Hard-Contrast Dark-Safe Hex Codes</title>
   <link rel="stylesheet" href="guest-username-effects.css" />
   <style>
     :root {
-      --preview-bg: #8b1111;
-      --preview-surface: #690d0d;
-      --preview-border: rgba(255, 255, 255, 0.16);
+      --rs-bg: #041015;
+      --rs-surface: #0b1920;
+      --rs-surface-2: #0e202a;
+      --rs-border: #0d2531;
+      --rs-text: #f9f9fb;
+      --rs-muted: #8f96a8;
+      --rs-brand: #02f8f8;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: #0a0c10;
-      color: #f8fafc;
-      padding: 20px;
+      background: #02080b;
+      color: var(--rs-text);
+      padding: 20px 14px;
     }
-    .wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
-    .toolbar {
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      background: var(--rs-surface);
+      border: 1px solid var(--rs-border);
+      border-radius: 10px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: #11161d;
-      border: 1px solid #222a35;
-      border-radius: 10px;
-      padding: 14px 16px;
+      gap: 10px;
     }
-    h1 { margin: 0; font-size: 17px; font-weight: 700; }
-    .sub { font-size: 12px; color: #94a3b8; margin-top: 2px; }
-    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--rs-text); }
+    .sub { font-size: 12px; color: var(--rs-muted); margin-top: 3px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     input[type="text"] {
-      background: #080b0f;
-      border: 1px solid #2d3748;
+      background: var(--rs-bg);
+      border: 1px solid var(--rs-border);
       border-radius: 6px;
-      color: #f8fafc;
-      padding: 7px 10px;
+      color: var(--rs-text);
+      padding: 6px 10px;
       font-size: 13px;
-      width: 170px;
+      width: 145px;
     }
-    .bgBtn {
-      background: #1a222d;
-      border: 1px solid #334155;
-      color: #e2e8f0;
+    .themeBtn {
+      background: var(--rs-surface-2);
+      border: 1px solid var(--rs-border);
+      color: var(--rs-muted);
       border-radius: 6px;
-      padding: 7px 11px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
-    .bgBtn.active { border-color: #02f8f8; color: #02f8f8; }
-    .sectionTitle {
+    .themeBtn.active { border-color: var(--rs-brand); color: var(--rs-brand); }
+
+    /* Single Reedstreams Chat Block */
+    .reedChatBlock {
+      background: var(--rs-bg);
+      border: 1px solid var(--rs-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .reedChatHeader {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--rs-surface);
+      border-bottom: 1px solid var(--rs-border);
       font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
-      margin: 0 0 10px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px;
+    .reedChatCount {
+      font-size: 11px;
+      color: var(--rs-brand);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .card {
-      background: var(--preview-bg);
-      border: 1px solid var(--preview-border);
-      border-radius: 8px;
-      padding: 10px 12px;
+    .reedChatList {
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      gap: 7px;
     }
-    .card:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.45); }
-    .chatRow {
+    .msgRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .msgRow:hover { background: rgba(255, 255, 255, 0.04); }
+    .msgLeft {
       font-size: 13px;
       line-height: 1.4;
-      color: rgba(255, 255, 255, 0.92);
-      word-break: break-word;
+      color: #e5e7eb;
+      min-width: 0;
     }
-    .meta {
-      display: flex;
-      justify-content: space-between;
+    .hexTag {
+      display: inline-flex;
       align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.72);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--preview-surface);
-      padding: 3px 7px;
+      color: var(--rs-muted);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 4px;
+      padding: 2px 7px;
     }
-    .swatch {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      border: 1px solid rgba(0, 0, 0, 0.35);
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
       display: inline-block;
-      margin-right: 6px;
-      vertical-align: -1px;
+    }
+
+    .codePanel {
+      background: var(--rs-surface);
+      border: 1px solid var(--rs-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .codeHead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--rs-muted);
+    }
+    pre {
+      margin: 0;
+      background: var(--rs-bg);
+      border: 1px solid var(--rs-border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     #toast {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      background: #0f172a;
-      border: 1px solid #02f8f8;
-      color: #f8fafc;
-      padding: 8px 14px;
-      border-radius: 8px;
+      bottom: 16px;
+      right: 16px;
+      background: var(--rs-surface);
+      border: 1px solid var(--rs-brand);
+      color: var(--rs-text);
+      padding: 7px 12px;
+      border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease;
+      transition: opacity 0.16s ease;
     }
     #toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="toolbar">
+    <div class="header">
       <div>
-        <h1>Guest Username Styles &mdash; Winter Frost Effects &amp; 50 Red-Safe Hex Codes</h1>
-        <div class="sub">Click any card to copy its CSS class or hex code. Test different backgrounds below.</div>
+        <h1>20 Static High-Contrast Guest Colors</h1>
+        <div class="sub">No effects or animations &mdash; plain solid hex codes that pop across dark &amp; red themes. Click any row to copy.</div>
       </div>
       <div class="controls">
-        <input id="sampleName" type="text" value="FrostGuest_24" maxlength="20" placeholder="Sample username" />
-        <button type="button" class="bgBtn active" data-bg="#8b1111" data-surf="#690d0d">Red (#8b1111)</button>
-        <button type="button" class="bgBtn" data-bg="#b91c1c" data-surf="#8c1515">Bright Red (#b91c1c)</button>
-        <button type="button" class="bgBtn" data-bg="#3b0a0a" data-surf="#260606">Dark Crimson</button>
-        <button type="button" class="bgBtn" data-bg="#041015" data-surf="#0b1920">Reedstreams Dark</button>
+        <input id="sampleName" type="text" value="Guest" maxlength="16" placeholder="Username" />
+        <button type="button" class="themeBtn active" data-bg="#041015">Reedstreams</button>
+        <button type="button" class="themeBtn" data-bg="#0b1920">Card Dark</button>
+        <button type="button" class="themeBtn" data-bg="#000000">Pitch Black</button>
+        <button type="button" class="themeBtn" data-bg="#14171f">Slate Dark</button>
+        <button type="button" class="themeBtn" data-bg="#5c0d0d">Dark Red</button>
       </div>
     </div>
 
-    <section>
-      <h2 class="sectionTitle">1. Winter / Freezing &amp; Sparkle Font Effects (12 CSS Classes)</h2>
-      <div id="effectsGrid" class="grid"></div>
-    </section>
+    <div id="chatBlock" class="reedChatBlock">
+      <div class="reedChatHeader">
+        <span>Reedstreams Chat Preview</span>
+        <span class="reedChatCount">20 Static Colors</span>
+      </div>
+      <div id="chatRows" class="reedChatList"></div>
+    </div>
 
-    <section>
-      <h2 class="sectionTitle">2. Plain-Text Random Color Palette (50 High-Contrast Codes for Red &amp; Dark)</h2>
-      <div id="colorsGrid" class="grid"></div>
-    </section>
+    <div class="codePanel">
+      <div class="codeHead">
+        <span>Copyable Array (20 Hex Codes)</span>
+        <button id="copyAllBtn" type="button" class="themeBtn">Copy All 20</button>
+      </div>
+      <pre id="codeOut"></pre>
+    </div>
   </div>
 
   <div id="toast">Copied</div>
 
   <script>
-    const EFFECTS = [
-      { cls: 'effect_winter_frost', label: 'Winter Frost' },
-      { cls: 'effect_blizzard_sparkle', label: 'Blizzard Sparkle' },
-      { cls: 'effect_frostbite', label: 'Frostbite Icicle' },
-      { cls: 'effect_snow_dusted', label: 'Snow Dusted' },
-      { cls: 'effect_glacier_mint', label: 'Glacier Mint' },
-      { cls: 'effect_diamond_glint', label: 'Diamond Glint' },
-      { cls: 'effect_polar_aurora', label: 'Polar Aurora' },
-      { cls: 'effect_frosted_gold', label: 'Frosted Gold' },
-      { cls: 'effect_ice_crystal', label: 'Ice Crystal' },
-      { cls: 'effect_snow_sprinkle', label: 'Snow Sprinkle' },
-      { cls: 'effect_winter_starlight', label: 'Winter Starlight' },
-      { cls: 'effect_subzero_edge', label: 'Subzero Edge' },
-    ];
-
     const COLORS = [
-      // Icy & Winter Whites / Silvers (8)
-      '#FFFFFF', '#F0F9FF', '#E0F2FE', '#BAE6FD', '#E2E8F0', '#F1F5F9', '#ECFEFF', '#CFFAFE',
-      // Frost Blues & Glacier Cyans (10)
-      '#7DD3FC', '#38BDF8', '#00E5FF', '#02F8F8', '#22D3EE', '#67E8F9', '#A5F3FC', '#93C5FD', '#60A5FA', '#7FE9ED',
-      // Arctic Mints & Crisp Greens (8)
-      '#A7F3D0', '#6EE7B7', '#34D399', '#00E575', '#4ADE80', '#86EFAC', '#BEF264', '#A3E635',
-      // Warm Golds, Champagne & Ambers (10)
-      '#FEF08A', '#FDE047', '#FACC15', '#FCD34D', '#FBBF24', '#FDE68A', '#FFFBEB', '#FED7AA', '#FDBA74', '#FFEDD5',
-      // Pastel Lavenders, Violets & Ice Pinks (8)
-      '#E9D5FF', '#D8B4FE', '#C4B5FD', '#DDD6FE', '#A5B4FC', '#C7D2FE', '#FBCFE8', '#F5D0FE',
-      // Bright Cream / Aqua / Lime Accents (6)
-      '#FEF3C7', '#D9F99D', '#99F6E4', '#5EEAD4', '#FFE4B5', '#FDF4FF',
+      '#FFFFFF',
+      '#02F8F8',
+      '#00E575',
+      '#FACC15',
+      '#FB923C',
+      '#F472B6',
+      '#38BDF8',
+      '#A3E635',
+      '#C4B5FD',
+      '#FDE047',
+      '#2DD4BF',
+      '#FCA5A5',
+      '#E879F9',
+      '#6EE7B7',
+      '#FDBA74',
+      '#93C5FD',
+      '#BEF264',
+      '#F9A8D4',
+      '#67E8F9',
+      '#FEF08A',
     ];
 
-    const nameInput = document.getElementById('sampleName');
-    const effectsGrid = document.getElementById('effectsGrid');
-    const colorsGrid = document.getElementById('colorsGrid');
-    const toast = document.getElementById('toast');
-    let toastTimer;
+    const LINES = [
+      'stream is crystal clear today',
+      'what a play right there',
+      'anyone else watching on mobile',
+      'lets gooooo big goal coming',
+      'audio and video synced nice',
+      'ref completely missed that call',
+      'top corner finish insane',
+      'this second half is wild',
+      'chat moving fast tonight',
+      'clean pass straight through',
+      'no way he just saved that',
+      'best match of the weekend',
+      'clutch defense in the box',
+      'huge momentum shift right now',
+      'crowd going crazy',
+      'replay looked even closer',
+      'one more point lets lock it',
+      'great stream zero lag',
+      'overtime incoming for sure',
+      'gg everyone what a finish',
+    ];
 
-    function notify(msg) {
+    const chatRows = document.getElementById('chatRows');
+    const chatBlock = document.getElementById('chatBlock');
+    const sampleName = document.getElementById('sampleName');
+    const codeOut = document.getElementById('codeOut');
+    const toast = document.getElementById('toast');
+    let timer;
+
+    function showToast(msg) {
       toast.textContent = msg;
       toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
+      clearTimeout(timer);
+      timer = setTimeout(() => toast.classList.remove('show'), 1400);
     }
 
-    function copyText(text) {
-      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-      notify('Copied: ' + text);
+    function copy(txt) {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).catch(() => {});
+      showToast('Copied: ' + txt);
     }
 
     function render() {
-      const name = (nameInput.value || 'FrostGuest_24').trim();
-      effectsGrid.innerHTML = '';
-      for (const ef of EFFECTS) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.onclick = () => copyText(ef.cls);
-        card.innerHTML = `
-          <div class="chatRow">
-            <span class="chatUsernameBase ${ef.cls}">${name}:</span>
-            <span>gg nice goal!</span>
+      const base = (sampleName.value || 'Guest').trim();
+      chatRows.innerHTML = '';
+      COLORS.forEach((hex, idx) => {
+        const row = document.createElement('div');
+        row.className = 'msgRow';
+        row.onclick = () => copy(hex);
+        const tag = `${base}_${String(idx + 1).padStart(2, '0')}`;
+        row.innerHTML = `
+          <div class="msgLeft">
+            <span class="chatGuestUsername" style="color:${hex}">${tag}:</span>
+            <span>${LINES[idx % LINES.length]}</span>
           </div>
-          <div class="meta"><span>${ef.label}</span><span>.${ef.cls}</span></div>
+          <span class="hexTag"><span class="dot" style="background:${hex}"></span>${hex}</span>
         `;
-        effectsGrid.appendChild(card);
-      }
-
-      colorsGrid.innerHTML = '';
-      for (const hex of COLORS) {
-        const card = document.createElement('div');
-        card.className = 'card';
-        card.onclick = () => copyText(hex);
-        card.innerHTML = `
-          <div class="chatRow">
-            <span class="chatUsernameBase" style="color:${hex};text-shadow:0 1px 1px rgba(0,0,0,0.45)">${name}:</span>
-            <span>lets gooo!</span>
-          </div>
-          <div class="meta"><span><span class="swatch" style="background:${hex}"></span>${hex}</span><span>Plain Hex</span></div>
-        `;
-        colorsGrid.appendChild(card);
-      }
+        chatRows.appendChild(row);
+      });
     }
 
-    document.querySelectorAll('.bgBtn').forEach(btn => {
+    codeOut.textContent = JSON.stringify(COLORS, null, 2);
+    document.getElementById('copyAllBtn').onclick = () => copy(JSON.stringify(COLORS));
+
+    document.querySelectorAll('.themeBtn[data-bg]').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.bgBtn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.themeBtn[data-bg]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.documentElement.style.setProperty('--preview-bg', btn.dataset.bg);
-        document.documentElement.style.setProperty('--preview-surface', btn.dataset.surf);
+        chatBlock.style.background = btn.dataset.bg;
       });
     });
 
-    nameInput.addEventListener('input', render);
+    sampleName.addEventListener('input', render);
     render();
   </script>
 </body>

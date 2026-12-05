@@ -1,25 +1,25 @@
-/* Plain static high-contrast guest username color tokens (20 colors, dark-theme safe) */
+/* Plain static bold wide-spectrum guest username color tokens (20 colors, dark-theme contrast) */
 :root {
   --rs-guest-01: #FFFFFF;
-  --rs-guest-02: #02F8F8;
-  --rs-guest-03: #00E575;
-  --rs-guest-04: #FACC15;
-  --rs-guest-05: #FB923C;
-  --rs-guest-06: #F472B6;
-  --rs-guest-07: #38BDF8;
-  --rs-guest-08: #A3E635;
-  --rs-guest-09: #C4B5FD;
-  --rs-guest-10: #FDE047;
-  --rs-guest-11: #2DD4BF;
-  --rs-guest-12: #FCA5A5;
-  --rs-guest-13: #E879F9;
-  --rs-guest-14: #6EE7B7;
-  --rs-guest-15: #FDBA74;
-  --rs-guest-16: #93C5FD;
-  --rs-guest-17: #BEF264;
-  --rs-guest-18: #F9A8D4;
-  --rs-guest-19: #67E8F9;
-  --rs-guest-20: #FEF08A;
+  --rs-guest-02: #FF3B30;
+  --rs-guest-03: #FF6B00;
+  --rs-guest-04: #FFB800;
+  --rs-guest-05: #FFE600;
+  --rs-guest-06: #A3FF00;
+  --rs-guest-07: #00E575;
+  --rs-guest-08: #14F195;
+  --rs-guest-09: #02F8F8;
+  --rs-guest-10: #00D8FF;
+  --rs-guest-11: #0099FF;
+  --rs-guest-12: #5E8BFF;
+  --rs-guest-13: #A855F7;
+  --rs-guest-14: #E040FB;
+  --rs-guest-15: #FF2E93;
+  --rs-guest-16: #FF4D6D;
+  --rs-guest-17: #FF7A1A;
+  --rs-guest-18: #22C55E;
+  --rs-guest-19: #06B6D4;
+  --rs-guest-20: #F59E0B;
 }
 
 .chatGuestUsername {
